@@ -1,0 +1,248 @@
+/* File: src/styles/auth.css */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+*{
+  padding: 0;
+  margin: 0;
+  outline: none;
+  box-sizing: border-box;
+  font-family: "Open Sans", sans-serif;
+}
+
+body{
+  height: 100vh;
+  width: 100%;
+  background-color: #C0C9EE;
+}
+
+/* Centered card container */
+.container{
+  position: absolute;            /* center the auth card only */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  width: 420px;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Fluid wrapper (kept, but not forced to center) */
+.container-fluid{
+  background-color: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  width: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  /* no absolute centering here */
+}
+
+.container > .text{
+  font-size: 35px;
+  font-weight: 600;
+  color: black;
+  text-align: center;
+}
+
+.container form{
+  margin-top: -20px;
+  background: transparent;
+  border: 2px solid black;
+  border-radius: 8px;
+  padding: 20px;
+  color: black;
+}
+
+.container form .data{
+  height: 45px;
+  width: 100%;
+  margin: 40px 0;
+}
+
+form .data label{
+  font-size: 18px;
+}
+
+form .data input{
+  width: 100%;
+  height: 100%;
+  padding-left: 10px;
+  font-size: 17px;
+  border: 1px solid black;
+  border-radius: 6px;
+}
+
+form .forgot-pass{
+  text-align: center;
+  margin: 20px 0;
+}
+
+form .forgot-pass a{
+  text-decoration: none;
+  color: #04AA6D;
+  transition: color 0.3s ease-in-out;
+}
+
+form .forgot-pass a:hover{
+  text-decoration: underline;
+  color: #037a52;
+}
+
+form .btn{
+  margin: 30px 0;
+  height: 45px;
+  width: 100%;
+}
+
+form .btn button{
+  height: 100%;
+  width: 100%;
+  background: #C0C9EE;
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  border: none;
+  border-radius: 6px;
+  transition: all 0.3s ease-in-out;
+}
+
+form .btn button:hover{
+  background-color: #04AA6D;
+  color: white;
+  transform: scale(1.03);
+}
+
+form .btn button:disabled{
+  background-color: #ccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+form .signup-link{
+  text-align: center;
+}
+
+form .signup-link a{
+  text-decoration: none;
+  color: #04AA6D;
+  transition: color 0.3s ease-in-out;
+}
+
+form .signup-link a:hover{
+  text-decoration: underline;
+  color: #037a52;
+}
+
+/* Navbar */
+nav{
+  background-color: white;
+  width: 100%;
+  height: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 0 15px;
+}
+
+nav .logo{
+  font-size: 18px;
+  font-weight: 600;
+}
+
+nav .menu a{
+  margin: 10px 10px;
+  text-decoration: none;
+  color: black;
+  transition: color 0.3s ease-in-out;
+}
+
+nav .menu a:hover{
+  text-decoration: underline;
+  color: #04AA6D;
+}
+
+.container-fluid h1, .container-fluid h3{
+  font-weight: 400;
+}
+
+/* Alerts */
+.error{
+  color: red;
+  font-weight: bold;
+  text-align: center;
+  padding: 10px;
+  margin: 10px 0;
+  background-color: #ffebee;
+  border: 1px solid red;
+  border-radius: 6px;
+}
+
+.good{
+  color: green;
+  font-weight: bold;
+  text-align: center;
+  padding: 10px;
+  margin: 10px 0;
+  background-color: #e8f5e8;
+  border: 1px solid green;
+  border-radius: 6px;
+}
+
+/* Reset Password */
+.reset-password-info {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.reset-password-info h3 {
+  color: #04AA6D;
+  margin-bottom: 15px;
+}
+
+.reset-password-info p {
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.reset-password-buttons {
+  margin-top: 20px;
+}
+
+.reset-password-buttons button,
+.reset-password-buttons a {
+  background: #C0C9EE;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  display: inline-block;
+  margin: 0 5px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+.reset-password-buttons button:hover,
+.reset-password-buttons a:hover {
+  background-color: #04AA6D;
+  transform: scale(1.03);
+}
+
+/* A11y niceties */
+:focus-visible {
+  outline: 3px solid #04AA6D;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

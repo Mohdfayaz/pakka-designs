@@ -1,0 +1,112 @@
+/* File: src/index.css */
+@import "tailwindcss";
+@import 'react-toastify/dist/ReactToastify.css';
+
+/* ---------------- Toast Notifications – safe overrides ---------------- */
+
+/* Ensure toast container overlays UI */
+.Toastify__toast-container {
+  z-index: 9999 !important;
+}
+
+/* Make close button always clickable and visible */
+.Toastify__close-button {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: 10 !important;
+  position: relative !important;
+  align-self: flex-start !important;
+  margin-top: 0 !important;
+  color: inherit !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 4px !important;
+}
+.Toastify__close-button:hover {
+  opacity: 0.7 !important;
+}
+.Toastify__close-button > svg {
+  pointer-events: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  fill: currentColor !important;
+}
+
+/* Toast body/card area */
+.Toastify__toast {
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  min-height: 64px !important;
+  padding: 16px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+.Toastify__toast-body {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Progress bar behavior */
+.Toastify__progress-bar {
+  pointer-events: none !important;
+}
+
+/* Defend against Tailwind preflight resets */
+.Toastify__toast * {
+  box-sizing: border-box !important;
+}
+
+/* Keep layout content from hijacking clicks; allow close button above */
+.Toastify__toast .flex {
+  pointer-events: none !important;
+  flex: 1 !important;
+}
+.Toastify__toast .flex * {
+  pointer-events: none !important;
+}
+
+/* ---------------- Themed toasts ---------------- */
+.birthday-toast {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white !important;
+}
+.anniversary-toast {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
+  color: white !important;
+}
+.joinee-toast {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
+  color: white !important;
+}
+.birthday-progress {
+  background: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* ---------------- Small animation helpers (Tailwind-like) ---------------- */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+.animate-bounce {
+  animation: bounce 1s infinite;
+}
+
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+.animate-wave {
+  animation: wave 2s ease-in-out infinite;
+  transform-origin: 70% 70%;
+  display: inline-block;
+}
